@@ -1,0 +1,9 @@
+remote: warning: File .next/dev/cache/turbopack/411c455d/00000071.sst is 80.65 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB
+remote: error: Trace: f455f1e8e6da06f2e7841412af255fcf8042d8eff707b1c44705e5cf2a701d7e
+remote: error: See https://gh.io/lfs for more information.
+remote: error: File node_modules/@next/swc-linux-x64-gnu/next-swc.linux-x64-gnu.node is 124.27 MB; this exceeds GitHub's file size limit of 100.00 MB
+remote: error: File node_modules/@next/swc-linux-x64-musl/next-swc.linux-x64-musl.node is 124.20 MB; this exceeds GitHub's file size limit of 100.00 MB
+remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.
+To https://github.com/leonardFM/leonard-freds-morin.git
+ ! [remote rejected] main -> main (pre-receive hook declined)
+error: failed to push some refs to 'https://github.com/leonardFM/leonard-freds-morin.git'
