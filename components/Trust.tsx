@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 const stats = [
   { label: "Years Experience", value: 10, suffix: "+" },
+  { label: "Backend Specialist", value: 100, suffix: "% Rust" },
+  { label: "AI Integration", value: 100, suffix: "%" },
   { label: "Enterprise Projects", value: 50, suffix: "+" },
-  { label: "Client Satisfaction", value: 100, suffix: "%" },
-  { label: "Technologies", value: 15, suffix: "+" },
 ];
 
 function AnimatedNumber({ to, suffix }: { to: number; suffix: string }) {
@@ -34,18 +34,13 @@ function AnimatedNumber({ to, suffix }: { to: number; suffix: string }) {
           }, duration / steps);
         }
       },
-      { threshold: 0.3, rootMargin: "0px" }
+      { threshold: 0.3 }
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, [to]);
 
-  return (
-    <span ref={ref}>
-      {count}
-      {suffix}
-    </span>
-  );
+  return <span ref={ref}>{count}{suffix}</span>;
 }
 
 export default function Trust() {
@@ -58,7 +53,6 @@ export default function Trust() {
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         className="relative group"
       >
-        {/* Subtle border glow on hover */}
         <div className="absolute -inset-[1px] rounded-2xl bg-gradient-to-r from-purple-accent/0 via-purple-accent/5 to-blue-accent/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
         <div className="relative glass rounded-2xl p-8 md:p-16 max-w-5xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
@@ -74,7 +68,7 @@ export default function Trust() {
                 <div className="text-3xl md:text-5xl font-display text-gradient mb-3 tracking-tight">
                   <AnimatedNumber to={stat.value} suffix={stat.suffix} />
                 </div>
-                <div className="text-xs md:text-sm text-gray-500/80 tracking-[0.08em] uppercase font-medium">
+                <div className="text-xs md:text-sm text-[var(--text-tertiary)] tracking-[0.08em] uppercase font-medium">
                   {stat.label}
                 </div>
               </motion.div>

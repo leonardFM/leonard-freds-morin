@@ -1,5 +1,269 @@
-Visual quality must feel comparable to Stripe, Linear, Vercel, and modern AI startups.
+Buat website personal branding premium untuk Leonard Freds Morin berdasarkan profil LinkedIn dan pengalaman profesional sebagai Backend Engineer dengan hampir 10 tahun pengalaman.
 
-Every section should contain subtle motion, premium spacing, strong typography hierarchy, and enterprise-grade visual polish.
+Jangan membuat portfolio developer generik.
 
-Prioritize trust, expertise, and business value over showcasing programming skills.
+Tujuan website:
+
+* Menarik klien freelance bernilai tinggi
+* Menarik startup founder dan CTO
+* Menunjukkan kredibilitas sebagai Senior Software Engineer
+* Menampilkan kemampuan Rust, Laravel, Elasticsearch, AI Integration, dan System Architecture
+
+Tech Stack:
+
+* Next.js 16 App Router
+* TypeScript
+* Tailwind CSS
+* Framer Motion
+* Fully Responsive
+* Dark Mode + Light Mode
+* SEO Optimized
+
+Visual Style:
+
+* Stripe inspired
+* Linear inspired
+* Vercel inspired
+* Premium SaaS landing page
+* Modern typography
+* Glassmorphism ringan
+* Gradient background halus
+* Smooth animations
+* Enterprise-grade appearance
+
+Brand Positioning:
+
+Name:
+Leonard Freds Morin
+
+Title:
+Senior Backend Engineer & AI Systems Consultant
+
+Subtitle:
+Building Scalable APIs, Search Platforms, AI Solutions, and High-Performance Backend Systems.
+
+Short Description:
+Software engineer with nearly 10 years of experience building backend services, media platforms, search systems, and AI-powered applications using Rust, Laravel, Elasticsearch, PostgreSQL, MongoDB, and modern AI technologies.
+
+=================================================
+SECTION 1 - HERO
+================
+
+Large headline:
+
+Building Scalable Backend Systems,
+AI Solutions, and Modern Digital Platforms
+
+Subheadline:
+
+Helping startups and businesses build reliable APIs, high-performance applications, search infrastructure, and AI-powered solutions.
+
+CTA Buttons:
+
+* View Projects
+* Schedule Consultation
+
+Background:
+Animated gradient mesh
+Floating blur effects
+Subtle particles
+
+=================================================
+SECTION 2 - TRUST INDICATORS
+============================
+
+Display modern animated statistics:
+
+10+
+Years Experience
+
+Rust
+Backend Specialist
+
+AI
+Systems Integration
+
+Enterprise
+Project Experience
+
+=================================================
+SECTION 3 - EXPERTISE
+=====================
+
+Create premium cards:
+
+Backend Engineering
+
+* Rust
+* Actix Web
+* Laravel
+* Node.js
+* Express.js
+
+Search & Data
+
+* PostgreSQL
+* MongoDB
+* Elasticsearch
+* Redis
+
+AI Systems
+
+* RAG
+* ChromaDB
+* Embeddings
+* Vector Search
+* LLM Integration
+
+Architecture
+
+* System Design
+* Performance Optimization
+* Scalability
+* API Architecture
+
+=================================================
+SECTION 4 - FEATURED PROJECTS
+=============================
+
+Project 1:
+AI Document Similarity Platform
+
+Description:
+Upload PDF/PPTX documents, generate embeddings, store vectors in ChromaDB, perform similarity detection, and use AI analysis for document comparison.
+
+Project 2:
+Multi-language Publisher Platform
+
+Description:
+Migration from Laravel to Rust with translation support, Elasticsearch integration, and scalable API architecture.
+
+Project 3:
+Streaming Platform Backend
+
+Description:
+Netflix-style backend architecture using Rust and MongoDB.
+
+Project 4:
+Search Infrastructure Platform
+
+Description:
+High-performance Elasticsearch implementation for media and content platforms.
+
+Use premium cards with:
+
+* hover animations
+* glass effect
+* spotlight effect
+
+=================================================
+SECTION 5 - EXPERIENCE TIMELINE
+===============================
+
+Create animated timeline:
+
+2025 - Present
+Rust Backend Development
+AI Integration
+Vector Databases
+
+2020 - 2025
+Laravel Development
+Elasticsearch
+Media Platforms
+
+2016 - 2020
+Full Stack Development
+Enterprise Applications
+
+=================================================
+SECTION 6 - SERVICES
+====================
+
+Backend API Development
+
+Rust Development
+
+Laravel Development
+
+AI Integration
+
+Search Infrastructure
+
+System Architecture Review
+
+Performance Optimization
+
+=================================================
+SECTION 7 - TECH STACK
+======================
+
+Display animated logos or badges:
+
+Rust
+Laravel
+PostgreSQL
+MongoDB
+Redis
+Elasticsearch
+Docker
+Linux
+Next.js
+TypeScript
+OpenAI
+ChromaDB
+
+=================================================
+SECTION 8 - BLOG PREVIEW
+========================
+
+Prepare cards for future articles:
+
+Migrating Laravel to Rust
+
+Building RAG Systems with ChromaDB
+
+Elasticsearch Performance Tips
+
+Designing High Performance APIs
+
+=================================================
+SECTION 9 - CONTACT
+===================
+
+Large premium CTA section:
+
+Let's Build Something Great Together
+
+Include:
+GitHub
+LinkedIn
+Email
+WhatsApp
+
+=================================================
+ANIMATION REQUIREMENTS
+======================
+
+* Framer Motion throughout
+* Scroll reveal
+* Fade-up animations
+* Floating gradient effects
+* Animated counters
+* Smooth hover interactions
+* Premium transitions
+* Micro interactions
+
+=================================================
+IMPORTANT
+=========
+
+Avoid:
+
+* Skill percentage bars
+* Circular charts
+* Generic portfolio templates
+* Cartoon illustrations
+* Junior developer portfolio style
+
+The final result must look like a premium consultant website that could belong to a Senior Software Engineer, Software Architect, or AI Systems Consultant charging high-value projects.
