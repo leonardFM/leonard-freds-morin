@@ -1,58 +1,22 @@
 "use client";
 import { motion } from "framer-motion";
-
-const services = [
-  {
-    index: "01",
-    title: "Backend & API Development",
-    description:
-      "REST APIs, service layers, and background jobs in Laravel, Rust, or Node.js — data modeling, caching, and clean architecture.",
-  },
-  {
-    index: "02",
-    title: "Laravel → Rust Migration",
-    description:
-      "Incremental, backwards-compatible migration of production PHP services to modular Rust / Actix-Web without downtime.",
-  },
-  {
-    index: "03",
-    title: "AI Integration",
-    description:
-      "AI-powered features wired into real products — automated translation, document comparison, local LLM inference with Ollama.",
-  },
-  {
-    index: "04",
-    title: "Async & Message-Driven Systems",
-    description:
-      "Reliable async processing with RabbitMQ: worker services, retry strategies, structured logging, and fault tolerance.",
-  },
-  {
-    index: "05",
-    title: "Search & Performance Optimization",
-    description:
-      "Elasticsearch indexing and query tuning, database optimization, and caching strategies measured before and after.",
-  },
-  {
-    index: "06",
-    title: "System Architecture Review",
-    description:
-      "A structured look at your backend — bottlenecks, data flow, and failure points — with prioritized recommendations.",
-  },
-];
+import { useLocalization } from "@/lib/i18n";
 
 export default function Services() {
+  const { t } = useLocalization();
+
   return (
     <section id="services" className="scroll-mt-20 border-y border-[var(--border)] bg-[var(--bg-secondary)]">
       <div className="section-padding mx-auto max-w-6xl py-20 md:py-28">
         <div className="mb-12">
-          <p className="mb-3 font-mono text-[13px] text-[var(--accent)]">0x05 // services</p>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            What I can do for you
+          <p className="mb-3 font-mono text-[13px] text-[var(--accent)]">{t.services.label}</p>
+          <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
+            {t.services.title}
           </h2>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {services.map((service, i) => (
+          {t.services.items.map((service, i) => (
             <motion.div
               key={service.index}
               initial={{ opacity: 0, y: 16 }}

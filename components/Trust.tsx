@@ -1,13 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-
-const stats = [
-  { value: 7, suffix: "+", label: "years in engineering, backend to AI" },
-  { value: 3, suffix: "", label: "production platforms — ERA.id, VOI.id, VODIA" },
-  { value: 2, suffix: "", label: "database engines in production — PostgreSQL · MongoDB" },
-  { value: 1, suffix: "", label: "production Laravel → Rust API migration" },
-];
+import { useLocalization } from "@/lib/i18n";
 
 function Counter({ to, suffix }: { to: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -45,11 +39,13 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
 }
 
 export default function Trust() {
+  const { t } = useLocalization();
+
   return (
     <section className="border-y border-[var(--border)] bg-[var(--bg-secondary)]">
       <div className="section-padding mx-auto max-w-6xl">
         <div className="grid grid-cols-1 divide-y divide-[var(--border)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {stats.map((stat, i) => (
+          {t.trust.stats.map((stat, i) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0 }}

@@ -1,38 +1,22 @@
 "use client";
 import { motion } from "framer-motion";
-
-const groups = [
-  {
-    category: "languages",
-    items: ["Rust", "PHP", "TypeScript", "Python", "JavaScript"],
-  },
-  {
-    category: "backend & web",
-    items: ["Actix Web", "Laravel", "Node.js", "Next.js", "REST API"],
-  },
-  {
-    category: "data",
-    items: ["PostgreSQL", "MongoDB", "Elasticsearch", "Redis"],
-  },
-  {
-    category: "ai & infra",
-    items: ["Ollama", "RabbitMQ", "Docker", "Linux", "CI/CD"],
-  },
-];
+import { useLocalization } from "@/lib/i18n";
 
 export default function TechStack() {
+  const { t } = useLocalization();
+
   return (
     <section id="techstack" className="scroll-mt-20">
       <div className="section-padding mx-auto max-w-6xl py-20 md:py-28">
         <div className="mb-12">
-          <p className="mb-3 font-mono text-[13px] text-[var(--accent)]">0x04 // stack</p>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Technology
+          <p className="mb-3 font-mono text-[13px] text-[var(--accent)]">{t.techstack.label}</p>
+          <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
+            {t.techstack.title}
           </h2>
         </div>
 
         <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
-          {groups.map((group, i) => (
+          {t.techstack.groups.map((group, i) => (
             <motion.div
               key={group.category}
               initial={{ opacity: 0, y: 16 }}

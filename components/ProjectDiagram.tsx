@@ -7,14 +7,17 @@ type Stage = {
 
 export default function ProjectDiagram({ stages }: { stages: Stage[] }) {
   return (
-    <div className="overflow-x-auto pb-1">
-      <div className="flex min-w-max items-center gap-2">
+    <div className="sm:overflow-x-auto">
+      <div className="flex flex-col gap-3 sm:min-w-max sm:flex-row sm:items-center sm:gap-2 sm:pb-1">
         {stages.map((stage, i) => (
-          <div key={`${stage.label}-${i}`} className="flex items-center gap-2">
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-tertiary)] px-3 py-2">
+          <div
+            key={`${stage.label}-${i}`}
+            className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2"
+          >
+            <div className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--bg-tertiary)] px-3 py-2 sm:flex-none">
               <div className="flex items-center gap-2">
                 <span
-                  className="h-1.5 w-1.5 rounded-full"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{ background: stageColors[i % stageColors.length] }}
                 />
                 <span className="font-mono text-[12px] font-semibold text-[var(--text)]">
@@ -26,7 +29,9 @@ export default function ProjectDiagram({ stages }: { stages: Stage[] }) {
               </div>
             </div>
             {i < stages.length - 1 && (
-              <span className="font-mono text-[13px] text-[var(--accent)]">→</span>
+              <span className="rotate-90 self-center font-mono text-[13px] text-[var(--accent)] sm:rotate-0">
+                →
+              </span>
             )}
           </div>
         ))}

@@ -1,14 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-
-const links = [
-  { href: "#expertise", label: "Expertise" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
-];
+import { AnimatePresence, motion } from "framer-motion";
+import { useLocalization } from "@/lib/i18n";
 
 export default function Navbar() {
+  const { t, lang, setLang } = useLocalization();
   const [dark, setDark] = useState(true);
   const [open, setOpen] = useState(false);
 
@@ -26,10 +22,18 @@ export default function Navbar() {
     localStorage.setItem("theme", next ? "dark" : "light");
   };
 
+  const links = [
+    { href: "#expertise", label: t.nav.expertise },
+    { href: "#projects", label: t.nav.projects },
+    { href: "#experience", label: t.nav.experience },
+    { href: "#services", label: t.nav.services },
+    { href: "#contact", label: t.nav.contact },
+  ];
+
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-      <div className="section-padding mx-auto flex h-16 max-w-6xl items-center justify-between">
-        <a href="#" className="font-mono text-sm text-[var(--text)]">
+      <div className="section-padding mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 sm:gap-6">
+        <a href="#" className="shrink-0 font-mono text-[13px] text-[var(--text)] sm:text-sm">
           <span className="text-[var(--text-tertiary)]">~/</span>
           leonard<span className="text-[var(--text-tertiary)]">.morin</span>
         </a>
@@ -46,10 +50,25 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="flex items-center rounded-md border border-[var(--border)] p-0.5 font-mono text-xs">
+            {(["en", "id"] as const).map((l) => (
+              <button
+                key={l}
+                onClick={() => setLang(l)}
+                className={`rounded px-1.5 py-1 uppercase transition-colors sm:px-2 ${
+                  lang === l
+                    ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                    : "text-[var(--text-tertiary)] hover:text-[var(--text)]"
+                }`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
           <button
             onClick={toggle}
-            className="cursor-pointer rounded-md border border-[var(--border)] p-2 text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
+            className="cursor-pointer rounded-md border border-[var(--border)] p-1.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--text)] sm:p-2"
             aria-label="Toggle theme"
           >
             {dark ? (
@@ -64,7 +83,7 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => setOpen(!open)}
-            className="cursor-pointer rounded-md border border-[var(--border)] p-2 text-[var(--text-secondary)] md:hidden"
+            className="cursor-pointer rounded-md border border-[var(--border)] p-1.5 text-[var(--text-secondary)] md:hidden sm:p-2"
             aria-label="Toggle menu"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-4 w-4">
@@ -74,20 +93,30 @@ export default function Navbar() {
         </div>
       </div>
 
-      {open && (
-        <nav className="border-t border-[var(--border)] px-4 pb-4 pt-2 md:hidden">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="block py-2 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="overflow-hidden border-t border-[var(--border)] md:hidden"
+          >
+            <div className="section-padding pb-4 pt-2">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-2 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

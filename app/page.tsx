@@ -10,7 +10,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-[var(--bg-primary)] overflow-hidden">
+    <main className="min-h-screen overflow-hidden">
       <Hero />
       <Trust />
       <Expertise />

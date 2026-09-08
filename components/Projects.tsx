@@ -1,137 +1,32 @@
 "use client";
 import { motion } from "framer-motion";
 import ProjectDiagram from "./ProjectDiagram";
-
-type Project = {
-  tag: string;
-  name: string;
-  company: string;
-  stack: string[];
-  description: string;
-  highlights: string[];
-  diagram: { label: string; sub: string }[];
-  screenshots?: { src: string; label: string; tall?: boolean }[];
-  links?: { label: string; href: string }[];
-};
-
-const projects: Project[] = [
-  {
-    tag: "migration",
-    name: "Laravel → Rust API Migration",
-    company: "VOI & VODIA apps",
-    stack: ["Rust", "Actix Web", "PostgreSQL", "MongoDB"],
-    description:
-      "Migrated production API services from a monolithic Laravel (PHP) service into lightweight, modular Rust services while keeping the platforms live.",
-    highlights: [
-      "redesigned monolith into modular Actix-Web services",
-      "optimized query paths across PostgreSQL and MongoDB",
-      "kept API and backward compatibility throughout",
-    ],
-    diagram: [
-      { label: "Laravel monolith", sub: "existing PHP service" },
-      { label: "Rust / Actix API", sub: "modular services" },
-      { label: "PostgreSQL", sub: "VOI · relational" },
-      { label: "MongoDB", sub: "VODIA · document" },
-    ],
-  },
-  {
-    tag: "ai",
-    name: "AI Translation Microservice",
-    company: "Translate VOI.ID",
-    stack: ["Python", "RabbitMQ", "AI Integration"],
-    description:
-      "AI-powered translation service that fully automates news content translation for a major Indonesian news platform.",
-    highlights: [
-      "async pipeline: enqueue → AI processing → translate → publish to CMS",
-      "fault-tolerant retries and structured logging",
-      "removed dependency on manual translation workflows",
-    ],
-    diagram: [
-      { label: "CMS", sub: "content enqueue" },
-      { label: "RabbitMQ", sub: "async queue" },
-      { label: "AI Engine", sub: "translation" },
-      { label: "CMS", sub: "result published" },
-    ],
-    screenshots: [
-      { src: "/img/design system voi.id translate service.png", label: "Translate VOI.ID — design system" },
-    ],
-  },
-  {
-    tag: "ai",
-    name: "AI Document Comparison System",
-    company: "PT Pertamina (Persero)",
-    stack: ["Laravel", "Node.js", "Ollama"],
-    description:
-      "Enterprise document comparison platform: core Laravel backend with a dedicated Node.js AI processing service and local LLM inference.",
-    highlights: [
-      "separated core backend from AI processing layer",
-      "Ollama local inference for document analysis",
-      "end-to-end flow from document input to result delivery",
-    ],
-    diagram: [
-      { label: "Laravel core", sub: "backend service" },
-      { label: "Node.js AI svc", sub: "processing layer" },
-      { label: "Ollama LLM", sub: "local inference" },
-      { label: "Comparison", sub: "result delivery" },
-    ],
-    screenshots: [
-      { src: "/img/design system pertamina.png", label: "design system" },
-      { src: "/img/pertamina1.jpg", label: "document comparison" },
-      { src: "/img/pertamina2.jpg", label: "comparison analysis" },
-      { src: "/img/pertamina3.jpg", label: "comparison result", tall: true },
-    ],
-  },
-  {
-    tag: "platform",
-    name: "News Platform Fullstack",
-    company: "ERA.id, VOI.id & VODIA.id",
-    stack: ["Laravel", "Next.js", "Elasticsearch", "Redis"],
-    description:
-      "Development and maintenance of a large-scale multilingual news platform across frontend and backend.",
-    highlights: [
-      "multilingual architecture with API-callback translation",
-      "Elasticsearch indexing and search optimization",
-      "technical SEO for content discoverability",
-    ],
-    diagram: [
-      { label: "Web / App", sub: "Laravel · Next.js" },
-      { label: "API layer", sub: "REST" },
-      { label: "Elasticsearch", sub: "search & index" },
-      { label: "Redis", sub: "cache" },
-    ],
-    screenshots: [
-      { src: "/img/era.id.png", label: "era.id" },
-      { src: "/img/voi.id.png", label: "voi.id" },
-      { src: "/img/vodia.png", label: "vodia.id" },
-      { src: "/img/vodia 2.png", label: "vodia.id — article" },
-    ],
-    links: [
-      { label: "era.id", href: "https://era.id" },
-      { label: "voi.id", href: "https://voi.id" },
-    ],
-  },
-];
+import { useLocalization } from "@/lib/i18n";
 
 export default function Projects() {
+  const { t } = useLocalization();
+
   return (
     <section id="projects" className="scroll-mt-20">
       <div className="section-padding mx-auto max-w-6xl py-20 md:py-28">
         <div className="mb-12">
-          <p className="mb-3 font-mono text-[13px] text-[var(--accent)]">0x02 // projects</p>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Selected work
+          <p className="mb-3 font-mono text-[13px] text-[var(--accent)]">{t.projects.label}</p>
+          <h2 className="text-balance text-3xl font-bold tracking-tight md:text-4xl">
+            {t.projects.title}
           </h2>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          {projects.map((project, i) => (
+          {t.projects.items.map((project, i) => (
             <motion.article
               key={project.name}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ delay: i * 0.06, duration: 0.5, ease: "easeOut" }}
-              className="flex flex-col rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] p-6 transition-colors hover:border-[var(--border-strong)]"
+              className={`flex flex-col rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] p-6 transition-colors hover:border-[var(--border-strong)] ${
+                project.feature ? "md:col-span-2" : ""
+              }`}
             >
               <div className="mb-2 flex items-center justify-between">
                 <span className="font-mono text-xs text-[var(--text-tertiary)]">
@@ -156,26 +51,27 @@ export default function Projects() {
 
               {project.screenshots ? (
                 <div className="mb-5 grid gap-2 sm:grid-cols-2">
-                  {project.screenshots.map((shot) => (
-                    <figure
-                      key={shot.src}
-                      className={`overflow-hidden rounded-lg border border-[var(--border)] ${
-                        shot.tall ? "sm:col-span-1" : ""
-                      }`}
-                    >
-                      <img
-                        src={shot.src}
-                        alt={`${project.name} — ${shot.label}`}
-                        loading="lazy"
-                        className={`w-full object-cover object-top ${
-                          shot.tall ? "aspect-[3/4]" : "aspect-[2/1]"
-                        }`}
-                      />
-                      <figcaption className="border-t border-[var(--border)] bg-[var(--bg-tertiary)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-tertiary)]">
-                        {shot.label}
-                      </figcaption>
-                    </figure>
-                  ))}
+                  {project.screenshots.map((shot) => {
+                    const tall = "tall" in shot ? shot.tall : false;
+                    return (
+                      <figure
+                        key={shot.src}
+                        className="overflow-hidden rounded-lg border border-[var(--border)]"
+                      >
+                        <img
+                          src={shot.src}
+                          alt={`${project.name} — ${shot.label}`}
+                          loading="lazy"
+                          className={`w-full object-cover object-top ${
+                            tall ? "aspect-[3/4]" : "aspect-[2/1]"
+                          }`}
+                        />
+                        <figcaption className="border-t border-[var(--border)] bg-[var(--bg-tertiary)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-tertiary)]">
+                          {shot.label}
+                        </figcaption>
+                      </figure>
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="mb-5">
@@ -214,7 +110,7 @@ export default function Projects() {
                     </a>
                   ))
                 ) : (
-                  <span className="chip text-[var(--text-tertiary)]">internal project</span>
+                  <span className="chip text-[var(--text-tertiary)]">{t.projects.internal}</span>
                 )}
               </div>
             </motion.article>
