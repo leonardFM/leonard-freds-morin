@@ -1,269 +1,196 @@
-Buat website personal branding premium untuk Leonard Freds Morin berdasarkan profil LinkedIn dan pengalaman profesional sebagai Backend Engineer dengan hampir 10 tahun pengalaman.
+Logo PT VOI Media Informasi
+PT VOI Media Informasi
 
-Jangan membuat portfolio developer generik.
+5 thn 11 bln
 
-Tujuan website:
+Fullstack Web Developer ERA.id and VOI.id
 
-* Menarik klien freelance bernilai tinggi
-* Menarik startup founder dan CTO
-* Menunjukkan kredibilitas sebagai Senior Software Engineer
-* Menampilkan kemampuan Rust, Laravel, Elasticsearch, AI Integration, dan System Architecture
+Kontrak
 
-Tech Stack:
+Nov 2020 - Sep 2026 · 5 thn 11 bln
 
-* Next.js 16 App Router
-* TypeScript
-* Tailwind CSS
-* Framer Motion
-* Fully Responsive
-* Dark Mode + Light Mode
-* SEO Optimized
+Jakarta Raya, Indonesia
 
-Visual Style:
+Contributed to the development and maintenance of a full-stack platform for a large-scale news application.
 
-* Stripe inspired
-* Linear inspired
-* Vercel inspired
-* Premium SaaS landing page
-* Modern typography
-* Glassmorphism ringan
-* Gradient background halus
-* Smooth animations
-* Enterprise-grade appearance
+• Developed and maintained full-stack features across frontend and backend components to support evolving business and product requirements.
 
-Brand Positioning:
+• Managed a multilingual application architecture and integrated third-party translation services using API callback mechanisms for automated content processing.
 
-Name:
-Leonard Freds Morin
+• Implemented technical SEO strategies to improve content discoverability, search engine visibility, and overall web performance.
 
-Title:
-Senior Backend Engineer & AI Systems Consultant
+• Developed new features and optimized existing systems to improve application stability, performance, and scalability.
 
-Subtitle:
-Building Scalable APIs, Search Platforms, AI Solutions, and High-Performance Backend Systems.
+• Troubleshot and resolved application issues across the full stack, ensuring reliable functionality in the production environment.
 
-Short Description:
-Software engineer with nearly 10 years of experience building backend services, media platforms, search systems, and AI-powered applications using Rust, Laravel, Elasticsearch, PostgreSQL, MongoDB, and modern AI technologies.
+Rust Api Developer VOI and VODIA apps
 
-=================================================
-SECTION 1 - HERO
-================
+Agu 2025 - Agu 2026 · 1 thn 1 bln
 
-Large headline:
+Developing and migrating production API services from Laravel (PHP) to Rust to improve system performance, efficiency, and scalability.
 
-Building Scalable Backend Systems,
-AI Solutions, and Modern Digital Platforms
+• Designed and implemented backend architecture using Rust and Actix-Web to support high-performance workloads and concurrent requests.
 
-Subheadline:
+• Refactored business logic from a monolithic PHP service into lightweight, modular Rust services with improved scalability and maintainability.
 
-Helping startups and businesses build reliable APIs, high-performance applications, search infrastructure, and AI-powered solutions.
+• Optimized database access across PostgreSQL and MongoDB to maximize throughput, reduce query latency, and improve overall API performance.
 
-CTA Buttons:
+• Maintained API compatibility and backward compatibility throughout the migration process to ensure seamless integration with existing clients and services.
 
-* View Projects
-* Schedule Consultation
+• Performed performance optimization and technical refactoring across the application and data layers while maintaining production stability.
 
-Background:
-Animated gradient mesh
-Floating blur effects
-Subtle particles
+• Contributed to architectural and technical decisions throughout the migration from a monolithic PHP backend to a more scalable Rust-based service architecture.
 
-=================================================
-SECTION 2 - TRUST INDICATORS
-============================
+Technologies: Rust • Actix-Web • Laravel • PHP • PostgreSQL • MongoDB • REST API • Backend Architecture • Performance Optimization
 
-Display modern animated statistics:
+ rust, PostgreSQL, dan +2 keahlian
 
-10+
-Years Experience
+Laravel Api Developer VOI and VODIA apps
 
-Rust
-Backend Specialist
+Jul 2025 - Agu 2026 · 1 thn 2 bln
 
-AI
-Systems Integration
+Developed and maintained Laravel-based API services for two production platforms with different database architectures:
 
-Enterprise
-Project Experience
+• PostgreSQL (VOI) for relational and transactional data management.
+• MongoDB (VODIA) for flexible, document-oriented data management.
 
-=================================================
-SECTION 3 - EXPERTISE
-=====================
+• Optimized database queries, indexing strategies, and application performance to improve API response times and overall system efficiency.
 
-Create premium cards:
+• Applied database and backend best practices, including data relationship management, caching strategies, and efficient data access patterns.
 
-Backend Engineering
+• Analyzed and resolved performance bottlenecks across the API and database layers to maintain system responsiveness.
 
-* Rust
-* Actix Web
-* Laravel
-* Node.js
-* Express.js
+• Maintained API reliability, stability, and scalability in production environments.
 
-Search & Data
+ Laravel, Redis, dan +1 keahlian
 
-* PostgreSQL
-* MongoDB
-* Elasticsearch
-* Redis
+AI integrator service Translate VOI.ID
 
-AI Systems
+Agu 2025 - Des 2025 · 5 bln
 
-* RAG
-* ChromaDB
-* Embeddings
-* Vector Search
-* LLM Integration
+Designed and developed an AI-powered translation microservice to automate news content translation.
 
-Architecture
+• Designed a microservice architecture for automated content translation, integrating the service with the existing CMS and AI processing layer.
 
-* System Design
-* Performance Optimization
-* Scalability
-* API Architecture
+• Developed the translation service using Python and implemented asynchronous message processing with RabbitMQ to handle translation requests and responses reliably.
 
-=================================================
-SECTION 4 - FEATURED PROJECTS
-=============================
+• Designed the end-to-end processing flow: content enqueue → AI engine processing → translation → result publishing back to the CMS.
 
-Project 1:
-AI Document Similarity Platform
+• Improved translation workflow efficiency by automating content processing and reducing dependency on manual translation processes.
 
-Description:
-Upload PDF/PPTX documents, generate embeddings, store vectors in ChromaDB, perform similarity detection, and use AI analysis for document comparison.
+• Implemented fault-tolerant mechanisms, including retry strategies and structured logging, to improve system reliability and observability.
 
-Project 2:
-Multi-language Publisher Platform
+• Designed service communication and asynchronous processing patterns to support scalable and maintainable translation workloads.
 
-Description:
-Migration from Laravel to Rust with translation support, Elasticsearch integration, and scalable API architecture.
+Technologies: Python • RabbitMQ • Microservices • Message Queuing • AI Integration • Message-Driven Architecture • REST API
 
-Project 3:
-Streaming Platform Backend
+ Python (Bahasa Pemrograman) dan Message Queuing
 
-Description:
-Netflix-style backend architecture using Rust and MongoDB.
+Frontend Developer VODIA.id
 
-Project 4:
-Search Infrastructure Platform
+Jul 2024 - Apr 2025 · 10 bln
 
-Description:
-High-performance Elasticsearch implementation for media and content platforms.
+Led the frontend development of VODIA.id, overseeing the overall development process from technical planning to feature delivery.
 
-Use premium cards with:
+• Planned and coordinated frontend development activities, including technical planning, task distribution, prioritization, and feature delivery.
 
-* hover animations
-* glass effect
-* spotlight effect
+• Established development standards and maintained code quality, architectural consistency, and maintainability across the application.
 
-=================================================
-SECTION 5 - EXPERIENCE TIMELINE
-===============================
+• Collaborated with cross-functional teams to design and deliver new features while continuously improving platform performance and user experience.
 
-Create animated timeline:
+• Provided technical guidance and mentorship to frontend developers, helping the team achieve development targets effectively and efficiently.
 
-2025 - Present
-Rust Backend Development
-AI Integration
-Vector Databases
+• Contributed to technical decision-making and frontend architecture to ensure the platform remained scalable, maintainable, and aligned with product requirements.
 
-2020 - 2025
-Laravel Development
-Elasticsearch
-Media Platforms
+ Next.js, Bootstrap, dan +1 keahlian
 
-2016 - 2020
-Full Stack Development
-Enterprise Applications
+Web Developer Era.id
 
-=================================================
-SECTION 6 - SERVICES
-====================
+Nov 2020 - Jul 2021 · 9 bln
 
-Backend API Development
+Responsible for maintaining and developing Laravel-based web applications in a production environment.
 
-Rust Development
+• Developed and maintained backend features using Laravel based on business and technical requirements.
 
-Laravel Development
+• Managed and optimized PostgreSQL databases, including query optimization and database performance improvements to maintain data integrity and application responsiveness.
 
-AI Integration
+• Implemented Redis caching strategies to improve application performance and reduce database workload.
 
-Search Infrastructure
+• Managed Elasticsearch indexing and search optimization for a news platform, improving the efficiency of content retrieval and search operations.
 
-System Architecture Review
+• Performed debugging, root-cause analysis, and bug resolution to maintain system reliability and stability.
 
-Performance Optimization
+• Monitored production systems and proactively addressed performance issues and application errors.
 
-=================================================
-SECTION 7 - TECH STACK
-======================
+ Laravel, PostgreSQL, dan +2 keahlian
 
-Display animated logos or badges:
+Logo PT Pertamina (Persero)
+AI System Developer
 
-Rust
-Laravel
-PostgreSQL
-MongoDB
-Redis
-Elasticsearch
-Docker
-Linux
-Next.js
-TypeScript
-OpenAI
-ChromaDB
+PT Pertamina (Persero) · Pekerja Lepas
 
-=================================================
-SECTION 8 - BLOG PREVIEW
-========================
+Jul 2025 - Okt 2025 · 4 bln
 
-Prepare cards for future articles:
+Indonesia · Jarak jauh
 
-Migrating Laravel to Rust
+Developed an AI-powered document comparison system for enterprise use at PT Pertamina (Persero), focusing on application architecture, AI integration, and modular backend services.
 
-Building RAG Systems with ChromaDB
+• Designed the application architecture by separating the core backend from AI processing services to improve modularity, scalability, maintainability, and system flexibility.
 
-Elasticsearch Performance Tips
+• Built the core backend using Laravel and developed a dedicated Node.js service to handle AI processing workloads independently.
 
-Designing High Performance APIs
+• Integrated Ollama as a local AI inference engine and designed the end-to-end data flow from document input, AI inference, comparison analysis, to result delivery back to the core application.
 
-=================================================
-SECTION 9 - CONTACT
-===================
+• Designed the AI processing pipeline covering document processing, data delivery, model inference, result analysis, and response integration.
 
-Large premium CTA section:
+• Defined service communication and integration patterns to ensure reliable, structured, and maintainable interactions between backend services and the AI processing layer.
 
-Let's Build Something Great Together
+• Translated business and technical requirements into application architecture and implementation strategies to support future system scalability.
 
-Include:
-GitHub
-LinkedIn
-Email
-WhatsApp
+Technologies: Laravel • Node.js • Ollama • REST API • AI Integration • System Architecture • Service-Oriented Architecture
 
-=================================================
-ANIMATION REQUIREMENTS
-======================
+ Laravel, PostgreSQL, dan +2 keahlian
 
-* Framer Motion throughout
-* Scroll reveal
-* Fade-up animations
-* Floating gradient effects
-* Animated counters
-* Smooth hover interactions
-* Premium transitions
-* Micro interactions
+Logo Oversix Digital
+Web Developer – Company Profile & CMS Development
 
-=================================================
-IMPORTANT
-=========
+Oversix Digital · Pekerja Lepas
 
-Avoid:
+Mei 2024 - Jul 2024 · 3 bln
 
-* Skill percentage bars
-* Circular charts
-* Generic portfolio templates
-* Cartoon illustrations
-* Junior developer portfolio style
+Jakarta Raya, Indonesia · Jarak jauh
 
-The final result must look like a premium consultant website that could belong to a Senior Software Engineer, Software Architect, or AI Systems Consultant charging high-value projects.
+Developed a custom company profile website with a CMS for managing dynamic content at Oversix Digital.
+
+• Designed and developed a custom CMS to manage dynamic content, including pages, articles, banners, and media assets.
+
+• Implemented role-based access control and permission management to ensure secure and structured content administration.
+
+• Designed database schemas and data relationships to support flexible and scalable content management.
+
+• Implemented fundamental SEO optimization, including meta tags, SEO-friendly slugs, and XML sitemap generation.
+
+• Managed application deployment and monitored production performance to ensure application availability and stability.
+
+Logo PT Sinergi Informatika Semen Indonesia (SISI)
+Junior Back End Developer
+
+PT Sinergi Informatika Semen Indonesia (SISI) · Pekerja Lepas
+
+Agu 2019 - Feb 2020 · 7 bln
+
+Jakarta Raya, Indonesia · Di lokasi
+
+Supported backend development for Citisy and Epoool applications at PT Sinergi Informatika Semen Indonesia (SISI).
+
+• Developed and maintained backend features based on functional and technical requirements.
+
+• Implemented new features and resolved bugs to improve application functionality, reliability, and stability.
+
+• Collaborated with frontend developers and QA engineers to ensure seamless API integration and consistent application behavior.
+
+• Conducted functional testing and debugging to validate features before deployment.
+
+• Contributed to maintaining code quality and system stability throughout the development lifecycle.
+
+ini pengalaman kerja saya masukkan ke project

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Calistoga } from "next/font/google";
-import ThemeToggle from "@/components/ThemeToggle";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,20 +8,29 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const cal = Calistoga({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-cal",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Leonard Freds Morin — Senior Backend Engineer & AI Systems Consultant",
+  title: "Leonard Freds Morin — Backend Engineer",
   description:
-    "Backend engineer with nearly 10 years of experience building backend services, media platforms, search systems, and AI-powered applications using Rust, Laravel, Elasticsearch, PostgreSQL, MongoDB, and modern AI technologies.",
+    "Backend engineer with 7+ years of experience building news platforms, migrating Laravel to Rust, and integrating AI services at ERA.id and VOI.id.",
+  keywords: [
+    "backend engineer",
+    "rust",
+    "laravel",
+    "actix web",
+    "elasticsearch",
+    "ai integration",
+    "rabbitmq",
+    "indonesia",
+  ],
   openGraph: {
-    title: "Leonard Freds Morin — Senior Backend Engineer & AI Systems Consultant",
+    title: "Leonard Freds Morin — Backend Engineer",
     description:
-      "Building Scalable APIs, Search Platforms, AI Solutions, and High-Performance Backend Systems.",
+      "Scalable APIs, search infrastructure, and AI systems in Rust, Laravel, and Elasticsearch.",
   },
 };
 
@@ -31,9 +40,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth dark">
-      <body className={`${inter.variable} ${cal.variable} font-sans`}>
-        <ThemeToggle />
+    <html lang="en" className="scroll-smooth">
+      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <Navbar />
         {children}
       </body>
     </html>

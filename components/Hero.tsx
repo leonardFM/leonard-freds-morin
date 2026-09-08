@@ -1,134 +1,95 @@
 "use client";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.15 },
-  },
-};
+const code = `async fn main() -> Result<()> {
+    let api = ApiService::builder("voi_api")
+        .backend(Laravel)                  // inherited legacy routes
+        .database(Postgres::pool()?)       // production data
+        .index(Elasticsearch::new("articles"))
+        .cache(Redis::default())
+        .build()
+        .await?;
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 40, scale: 0.98 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-  },
-};
+    api.serve().await
+}`;
 
 export default function Hero() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
-  const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
-  const rotateX = useTransform(springY, [-0.5, 0.5], [3, -3]);
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-3, 3]);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 2;
-      const y = (e.clientY / window.innerHeight - 0.5) * 2;
-      mouseX.set(x);
-      mouseY.set(y);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
-
-  const particles = [
-    { id: 0, x: 12, y: 18, size: 4, duration: 8, delay: 0, color: "rgba(139,92,246," },
-    { id: 1, x: 78, y: 12, size: 3, duration: 10, delay: 1, color: "rgba(59,130,246," },
-    { id: 2, x: 82, y: 72, size: 5, duration: 7, delay: 2, color: "rgba(139,92,246," },
-    { id: 3, x: 22, y: 82, size: 3, duration: 9, delay: 0.5, color: "rgba(59,130,246," },
-    { id: 4, x: 52, y: 8, size: 4, duration: 11, delay: 1.5, color: "rgba(139,92,246," },
-  ];
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[var(--bg-primary)]">
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-purple-accent/8 blur-[140px] dark:opacity-100 opacity-30" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-blue-accent/6 blur-[140px] dark:opacity-100 opacity-20" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-purple-accent/4 blur-[180px] dark:opacity-100 opacity-10" />
+    <section className="relative overflow-hidden">
+      <div className="section-padding mx-auto max-w-6xl pb-20 pt-16 md:pt-24">
+        <div className="grid items-start gap-12 md:grid-cols-[1.2fr_1fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            <p className="mb-5 font-mono text-[13px] text-[var(--text-tertiary)]">
+              <span className="text-[var(--text-secondary)]">$</span> whoami
+            </p>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+              Leonard Freds Morin
+            </h1>
+            <p className="mt-3 font-mono text-sm text-[var(--accent)] md:text-[15px]">
+              Backend Engineer — Rust · Laravel · Elasticsearch · AI
+            </p>
+            <p className="mt-6 max-w-xl leading-relaxed text-[var(--text-secondary)]">
+              Backend &amp; fullstack engineer in Jakarta with 7+ years of
+              experience. I built and maintain Indonesia&apos;s ERA.id and VOI.id
+              news platforms, migrated their production APIs from Laravel to
+              Rust, and build AI services — from an automated translation
+              microservice to an enterprise document-comparison system for
+              Pertamina.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--accent)] bg-[var(--accent-soft)] px-4 py-2 font-mono text-sm text-[var(--accent)] transition-colors hover:bg-transparent"
+              >
+                <span className="hidden text-[var(--text-tertiary)] sm:inline">$</span>
+                view projects
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] px-4 py-2 font-mono text-sm text-[var(--text-secondary)] transition-colors hover:border-[var(--text-tertiary)] hover:text-[var(--text)]"
+              >
+                <span className="hidden text-[var(--text-tertiary)] sm:inline">$</span>
+                get in touch
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-tertiary)]">
+                Currently working with:
+              </span>
+              {["Rust", "Actix Web", "Laravel", "Python", "RabbitMQ"].map((t) => (
+                <span key={t} className="chip">{t}</span>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+            className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)]"
+          >
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5">
+              <span className="font-mono text-xs text-[var(--text-tertiary)]">
+                voiapi/src/main.rs
+              </span>
+              <span className="flex gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
+              </span>
+            </div>
+            <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-6 text-[var(--text-secondary)]">
+              <code>{code}</code>
+            </pre>
+          </motion.div>
+        </div>
       </div>
-
-      {particles.map((p) => (
-        <motion.div
-          key={p.id}
-          className="absolute rounded-full dark:opacity-100 opacity-0"
-          style={{
-            width: p.size * 3,
-            height: p.size * 3,
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            background: `${p.color}0.15)`,
-            filter: "blur(8px)",
-          }}
-          animate={{ y: [0, -30, 0], x: [0, 15, 0], opacity: [0.3, 0.7, 0.3] }}
-          transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: "easeInOut" }}
-        />
-      ))}
-
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:72px_72px] dark:opacity-100 opacity-0" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--bg-primary)_70%)]" />
-
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="relative z-10 text-center max-w-6xl mx-auto section-padding"
-      >
-        <motion.div variants={itemVariants} className="mb-10 inline-flex justify-center">
-          <span className="group relative px-5 py-2.5 text-[11px] tracking-[0.15em] uppercase font-medium text-purple-glow/70">
-            <span className="absolute inset-0 rounded-full glass opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-            <span className="absolute inset-0 rounded-full border border-purple-accent/15" />
-            <span className="relative">Senior Backend Engineer & AI Systems Consultant</span>
-          </span>
-        </motion.div>
-
-        <motion.div variants={itemVariants} style={{ rotateX, rotateY, perspective: 1000 }} className="mb-8">
-          <h1 className="text-[clamp(2.5rem,8vw,7rem)] font-display leading-[0.95] tracking-[-0.03em]">
-            <span className="block">Building Scalable</span>
-            <span className="block"><span className="text-gradient">Backend Systems</span>,</span>
-            <span className="block"><span className="text-gradient">AI Solutions</span>,</span>
-            <span className="block">and Modern Digital Platforms</span>
-          </h1>
-        </motion.div>
-
-        <motion.p variants={itemVariants} className="text-lg md:text-xl text-[var(--text-secondary)] max-w-2xl mx-auto leading-relaxed mb-12 font-light tracking-wide">
-          Helping startups and businesses build reliable APIs, high-performance
-          applications, search infrastructure, and AI-powered solutions.
-        </motion.p>
-
-        <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center justify-center gap-5">
-          <a href="#projects" className="group relative px-9 py-4 rounded-full overflow-hidden">
-            <span className="absolute inset-0 bg-gradient-to-r from-purple-accent to-blue-accent" />
-            <span className="absolute inset-0 bg-gradient-to-r from-purple-subtle to-purple-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <span className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)]" />
-            <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent_30%,rgba(255,255,255,0.15)_50%,transparent_70%)] bg-[length:200%_100%] bg-[position:-200%_0] group-hover:bg-[position:200%_0] transition-[background-position] duration-1000 ease-in-out" />
-            <span className="relative z-10 text-white font-medium tracking-wide">View Projects</span>
-          </a>
-          <a href="#contact" className="group relative px-9 py-4 rounded-full glass overflow-hidden">
-            <span className="absolute inset-0 bg-white/5 dark:opacity-100 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <span className="relative z-10 text-[var(--text-primary)] font-medium tracking-wide flex items-center gap-2.5">
-              Schedule Consultation
-              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </span>
-          </a>
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1.2 }} className="absolute bottom-12 left-1/2 -translate-x-1/2">
-          <div className="flex flex-col items-center gap-3">
-            <span className="text-[10px] tracking-[0.2em] uppercase text-[var(--text-tertiary)]">Scroll</span>
-            <div className="w-[1px] h-8 bg-gradient-to-b from-[var(--text-tertiary)] to-transparent animate-pulse" />
-          </div>
-        </motion.div>
-      </motion.div>
     </section>
   );
 }
